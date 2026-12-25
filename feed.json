@@ -1,0 +1,13 @@
+{
+    "version": "https://jsonfeed.org/version/1",
+    "title": "7.62 Hard Life Addon - игровые заметки",
+    "description": "",
+    "home_page_url": "https://hla762notes.github.io",
+    "feed_url": "https://hla762notes.github.io/feed.json",
+    "user_comment": "",
+    "author": {
+        "name": "F"
+    },
+    "items": [
+    ]
+}
