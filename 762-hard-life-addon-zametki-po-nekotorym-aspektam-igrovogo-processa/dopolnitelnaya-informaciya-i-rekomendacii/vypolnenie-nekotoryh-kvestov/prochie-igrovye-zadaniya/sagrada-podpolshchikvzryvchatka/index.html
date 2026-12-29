@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Саграда, &quot;Подпольщик&quot;/&quot;Взрывчатка&quot; - 7.62 Hard Life Addon - игровые заметки</title><meta name="generator" content="Publii Open-Source CMS for Static Site"><link rel="canonical" href="https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/dopolnitelnaya-informaciya-i-rekomendacii/vypolnenie-nekotoryh-kvestov/prochie-igrovye-zadaniya/sagrada-podpolshchikvzryvchatka/"><link rel="alternate" type="application/atom+xml" href="https://hla762notes.github.io/feed.xml" title="7.62 Hard Life Addon - игровые заметки - RSS"><link rel="alternate" type="application/json" href="https://hla762notes.github.io/feed.json" title="7.62 Hard Life Addon - игровые заметки - JSON"><meta property="og:title" content="Саграда, &quot;Подпольщик&quot;/&quot;Взрывчатка&quot;"><meta property="og:site_name" content="7.62 Hard Life Addon - игровые заметки"><meta property="og:description" content=""><meta property="og:url" content="https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/dopolnitelnaya-informaciya-i-rekomendacii/vypolnenie-nekotoryh-kvestov/prochie-igrovye-zadaniya/sagrada-podpolshchikvzryvchatka/"><meta property="og:type" content="article"><link rel="stylesheet" href="https://hla762notes.github.io/assets/css/style.css?v&#x3D;80ae1d0770d1c72c2c23a815674d882b"><script type="application/ld+json">{"@context":"http://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/dopolnitelnaya-informaciya-i-rekomendacii/vypolnenie-nekotoryh-kvestov/prochie-igrovye-zadaniya/sagrada-podpolshchikvzryvchatka/"},"headline":"Саграда, \"Подпольщик\"/\"Взрывчатка\"","datePublished":"2026-12-26T20:52+05:00","dateModified":"2026-12-26T20:52+05:00","description":"","author":{"@type":"Person","name":"F","url":"https://hla762notes.github.io/authors/f/"},"publisher":{"@type":"Organization","name":"F"}}</script><noscript><style>img[loading] {
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Саграда, &quot;Подпольщик&quot;/&quot;Взрывчатка&quot; - 7.62 Hard Life Addon - игровые заметки</title><meta name="generator" content="Publii Open-Source CMS for Static Site"><link rel="canonical" href="https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/dopolnitelnaya-informaciya-i-rekomendacii/vypolnenie-nekotoryh-kvestov/prochie-igrovye-zadaniya/sagrada-podpolshchikvzryvchatka/"><link rel="alternate" type="application/atom+xml" href="https://hla762notes.github.io/feed.xml" title="7.62 Hard Life Addon - игровые заметки - RSS"><link rel="alternate" type="application/json" href="https://hla762notes.github.io/feed.json" title="7.62 Hard Life Addon - игровые заметки - JSON"><meta property="og:title" content="Саграда, &quot;Подпольщик&quot;/&quot;Взрывчатка&quot;"><meta property="og:site_name" content="7.62 Hard Life Addon - игровые заметки"><meta property="og:description" content=""><meta property="og:url" content="https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/dopolnitelnaya-informaciya-i-rekomendacii/vypolnenie-nekotoryh-kvestov/prochie-igrovye-zadaniya/sagrada-podpolshchikvzryvchatka/"><meta property="og:type" content="article"><link rel="stylesheet" href="https://hla762notes.github.io/assets/css/style.css?v&#x3D;b434bca9278f17e15a1ace3955ac638b"><script type="application/ld+json">{"@context":"http://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/dopolnitelnaya-informaciya-i-rekomendacii/vypolnenie-nekotoryh-kvestov/prochie-igrovye-zadaniya/sagrada-podpolshchikvzryvchatka/"},"headline":"Саграда, \"Подпольщик\"/\"Взрывчатка\"","datePublished":"2026-12-26T20:52+05:00","dateModified":"2026-12-26T20:52+05:00","description":"","author":{"@type":"Person","name":"F","url":"https://hla762notes.github.io/authors/f/"},"publisher":{"@type":"Organization","name":"F"}}</script><noscript><style>img[loading] {
                     opacity: 1;
                 }</style></noscript><script>document.addEventListener("DOMContentLoaded", function() {
   // 1. Спойлеры: закрываем при загрузке и добавляем кнопку "Свернуть" снизу
@@ -54,18 +54,19 @@
     if (e.key === "Escape" && overlay.classList.contains("active")) closeLightbox();
   });
 
-  // 3. Десктопное и мобильное меню (защита от клонирования узлов темой через WeakSet)
+  // 3. Меню для темы Publii Simple (десктоп .navbar + мобильный оверлей .navbar__mobile-overlay)
   const initializedItems = new WeakSet();
 
   function initMenuItems(root) {
-    (root || document).querySelectorAll(".navbar li.has-submenu, .navbar__mobile-overlay li.has-submenu").forEach(function(item) {
+    (root || document).querySelectorAll(".navbar li, .navbar__mobile-overlay li").forEach(function(item) {
+      const submenu = item.querySelector(":scope > ul");
+      if (!submenu) return;
       if (initializedItems.has(item)) return;
       initializedItems.add(item);
 
       const link = item.querySelector(":scope > a, :scope > span");
       if (!link) return;
 
-      // Удаляем клонированные кнопки-стрелки, оставшиеся от исходного меню
       item.querySelectorAll(":scope > .menu-arrow-btn").forEach(function(oldBtn) {
         oldBtn.remove();
       });
@@ -86,12 +87,8 @@
         e.stopImmediatePropagation();
         const isOpen = item.classList.toggle("is-open");
         toggleBtn.textContent = isOpen ? "▾" : "▸";
-
-        const submenu = item.querySelector(":scope > ul");
-        if (submenu) {
-          submenu.hidden = !isOpen;
-          submenu.setAttribute("aria-hidden", String(!isOpen));
-        }
+        submenu.hidden = !isOpen;
+        submenu.setAttribute("aria-hidden", String(!isOpen));
       }
 
       toggleBtn.addEventListener("click", toggleSubmenu, true);
@@ -105,7 +102,11 @@
             if (!href || href === "#" || href.startsWith("javascript:")) {
               toggleSubmenu(e);
             } else {
+              e.stopPropagation();
               e.stopImmediatePropagation();
+              if (e.defaultPrevented) {
+                window.location.href = link.href;
+              }
             }
           }
         }, true);
@@ -118,13 +119,15 @@
 
   initMenuItems(document);
 
-  // Отслеживаем появление мобильной шторки меню при динамическом создании темой
+  // Отслеживаем как создание .navbar__mobile-overlay, так и клонирование <ul> внутрь него
   const menuObserver = new MutationObserver(function(mutations) {
     mutations.forEach(function(m) {
       m.addedNodes.forEach(function(node) {
         if (node.nodeType === 1) {
-          if (node.matches && (node.matches(".navbar__mobile-overlay, .has-submenu") || node.querySelector(".navbar__mobile-overlay, .has-submenu"))) {
-            initMenuItems(node.parentElement || document);
+          const isOverlay = node.closest && node.closest(".navbar__mobile-overlay");
+          const hasOverlay = node.querySelector && node.querySelector(".navbar__mobile-overlay");
+          if (isOverlay || hasOverlay) {
+            initMenuItems(document);
           }
         }
       });
@@ -132,7 +135,7 @@
   });
   menuObserver.observe(document.body, { childList: true, subtree: true });
 
-  // 4. Перетаскиваемая граница ширины бокового меню
+  // 4. Перетаскиваемая граница ширины бокового меню (только ПК >= 1024px)
   const navbar = document.querySelector(".navbar");
   const logo = document.querySelector(".logo");
   if (navbar) {
