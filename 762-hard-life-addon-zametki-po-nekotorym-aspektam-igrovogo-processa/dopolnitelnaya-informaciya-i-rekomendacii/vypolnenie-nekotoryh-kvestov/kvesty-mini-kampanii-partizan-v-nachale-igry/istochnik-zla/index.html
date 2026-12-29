@@ -1,10 +1,11 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>&quot;Источник зла&quot; - 7.62 Hard Life Addon - игровые заметки</title><meta name="generator" content="Publii Open-Source CMS for Static Site"><link rel="canonical" href="https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/dopolnitelnaya-informaciya-i-rekomendacii/vypolnenie-nekotoryh-kvestov/kvesty-mini-kampanii-partizan-v-nachale-igry/istochnik-zla/"><link rel="alternate" type="application/atom+xml" href="https://hla762notes.github.io/feed.xml" title="7.62 Hard Life Addon - игровые заметки - RSS"><link rel="alternate" type="application/json" href="https://hla762notes.github.io/feed.json" title="7.62 Hard Life Addon - игровые заметки - JSON"><meta property="og:title" content="&quot;Источник зла&quot;"><meta property="og:site_name" content="7.62 Hard Life Addon - игровые заметки"><meta property="og:description" content=""><meta property="og:url" content="https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/dopolnitelnaya-informaciya-i-rekomendacii/vypolnenie-nekotoryh-kvestov/kvesty-mini-kampanii-partizan-v-nachale-igry/istochnik-zla/"><meta property="og:type" content="article"><link rel="stylesheet" href="https://hla762notes.github.io/assets/css/style.css?v&#x3D;b434bca9278f17e15a1ace3955ac638b"><script type="application/ld+json">{"@context":"http://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/dopolnitelnaya-informaciya-i-rekomendacii/vypolnenie-nekotoryh-kvestov/kvesty-mini-kampanii-partizan-v-nachale-igry/istochnik-zla/"},"headline":"\"Источник зла\"","datePublished":"2026-12-26T20:46+05:00","dateModified":"2026-12-26T20:46+05:00","description":"","author":{"@type":"Person","name":"F","url":"https://hla762notes.github.io/authors/f/"},"publisher":{"@type":"Organization","name":"F"}}</script><noscript><style>img[loading] {
                     opacity: 1;
                 }</style></noscript><script>document.addEventListener("DOMContentLoaded", function() {
-  // 0. Принудительные стили для Simple v3.4.0.0 на Android (вставляются в конец body, чтобы перебить любые стили темы)
+  // 0. Принудительные стили для Simple v3.4.0.0 на Android
   const mobileFixStyle = document.createElement("style");
   mobileFixStyle.textContent = `
     @media (max-width: 1023px) {
+      /* Белая кнопка открытия меню в верхней шапке */
       .navbar__toggle,
       .js-navbar__toggle,
       .mobile-menu-toggle {
@@ -50,34 +51,94 @@
         content: none !important;
         display: none !important;
       }
-      /* Гарантированный показ и прокрутка мобильного меню при открытии в Simple 3.4 */
-      .navbar__mobile-overlay.is-visible,
-      .navbar__mobile-overlay.is-open,
-      .navbar__menu.is-visible,
-      .navbar__menu.is-open,
-      .navbar__toggle[aria-expanded="true"] ~ .navbar__menu,
-      .js-navbar__toggle[aria-expanded="true"] ~ .navbar__menu {
+
+      /* Жестко фиксируем каждый пункт мобильного меню, чтобы кнопки не улетали вправо */
+      .navbar__mobile-overlay li,
+      .navbar__menu li {
+        position: relative !important;
         display: block !important;
-        visibility: visible !important;
-        opacity: 1 !important;
-        transform: none !important;
-        max-height: 85vh !important;
-        overflow-y: auto !important;
-        -webkit-overflow-scrolling: touch !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        overflow: visible !important;
       }
-      /* Раскрытие вложенных подразделов по кнопке со стрелкой */
-      header li.is-open > ul,
-      nav li.is-open > ul,
-      .navbar li.is-open > ul,
-      .navbar__mobile-overlay li.is-open > ul {
+
+      /* Отступ слева под кнопку-стрелку (как на ПК) и сброс правого отступа */
+      .navbar__mobile-overlay li.wiki-has-sub > a,
+      .navbar__mobile-overlay li.wiki-has-sub > span,
+      .navbar__menu li.wiki-has-sub > a,
+      .navbar__menu li.wiki-has-sub > span {
         display: block !important;
-        visibility: visible !important;
-        opacity: 1 !important;
+        padding-left: 3.4rem !important;
+        padding-right: 1rem !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+      }
+
+      /* Скрываем стандартные псевдо-стрелки темы Simple */
+      .navbar__mobile-overlay li > a::before,
+      .navbar__mobile-overlay li > a::after,
+      .navbar__mobile-overlay li > span::before,
+      .navbar__mobile-overlay li > span::after,
+      .navbar__menu li > a::before,
+      .navbar__menu li > a::after {
+        content: none !important;
+        display: none !important;
+      }
+
+      /* Кнопка-стрелка строго СЛЕВА у каждого пункта с подменю */
+      .navbar__mobile-overlay .menu-arrow-btn,
+      .navbar__menu .menu-arrow-btn {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        position: absolute !important;
+        left: 0.4rem !important;
+        right: auto !important;
+        top: 0.35rem !important;
+        width: 2.5rem !important;
+        height: 2.4rem !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background-color: #20252d !important;
+        border: 1px solid #3a3d45 !important;
+        border-radius: 4px !important;
+        color: #88a3e8 !important;
+        font-size: 1.4rem !important;
+        line-height: 1 !important;
+        cursor: pointer !important;
+        z-index: 25 !important;
+        touch-action: manipulation !important;
+      }
+
+      /* Вложенные подменю в мобильной шторке */
+      .navbar__mobile-overlay li > ul,
+      .navbar__mobile-overlay .navbar__submenu,
+      .navbar__menu li > ul,
+      .navbar__menu .navbar__submenu {
+        display: none !important;
+        position: static !important;
+        left: auto !important;
+        right: auto !important;
+        top: auto !important;
+        width: auto !important;
+        max-width: 100% !important;
         height: auto !important;
         max-height: none !important;
-        position: static !important;
+        opacity: 1 !important;
+        visibility: visible !important;
         transform: none !important;
         overflow: visible !important;
+        background-color: #101418 !important;
+        border-left: 2px solid #3a3d45 !important;
+        margin: 0.25rem 0 0.25rem 1.2rem !important;
+        padding: 0.2rem 0 0.2rem 0.4rem !important;
+      }
+
+      .navbar__mobile-overlay li.is-open > ul,
+      .navbar__mobile-overlay li.is-open > .navbar__submenu,
+      .navbar__menu li.is-open > ul,
+      .navbar__menu li.is-open > .navbar__submenu {
+        display: block !important;
       }
     }
   `;
@@ -136,15 +197,17 @@
     if (e.key === "Escape" && overlay.classList.contains("active")) closeLightbox();
   });
 
-  // 3. Меню для темы Publii Simple v3.4.0.0
+  // 3. Меню для темы Publii Simple v3.4.0.0 (ПК и Android)
   const initializedItems = new WeakSet();
 
   function initMenuItems() {
-    document.querySelectorAll("header li, nav li, .navbar li, .navbar__mobile-overlay li").forEach(function(item) {
+    document.querySelectorAll(".navbar li, .navbar__mobile-overlay li").forEach(function(item) {
       const submenu = item.querySelector(":scope > ul");
       if (!submenu) return;
       if (initializedItems.has(item)) return;
       initializedItems.add(item);
+
+      item.classList.add("wiki-has-sub");
 
       const link = item.querySelector(":scope > a, :scope > span");
       if (!link) return;
@@ -153,15 +216,25 @@
         oldBtn.remove();
       });
 
-      if (item.classList.contains("active") || item.classList.contains("active-parent")) {
+      const initiallyOpen = item.classList.contains("active") || item.classList.contains("active-parent");
+      if (initiallyOpen) {
         item.classList.add("is-open");
+      }
+
+      if (window.innerWidth < 1024) {
+        submenu.style.setProperty("display", initiallyOpen ? "block" : "none", "important");
       }
 
       const toggleBtn = document.createElement("button");
       toggleBtn.type = "button";
       toggleBtn.className = "menu-arrow-btn";
       toggleBtn.setAttribute("aria-label", "Раскрыть или свернуть подраздел");
-      toggleBtn.textContent = item.classList.contains("is-open") ? "▾" : "▸";
+      toggleBtn.textContent = initiallyOpen ? "▾" : "▸";
+
+      if (window.innerWidth < 1024) {
+        toggleBtn.style.setProperty("left", "0.4rem", "important");
+        toggleBtn.style.setProperty("right", "auto", "important");
+      }
 
       function toggleSubmenu(e) {
         e.preventDefault();
@@ -171,6 +244,10 @@
         toggleBtn.textContent = isOpen ? "▾" : "▸";
         submenu.hidden = !isOpen;
         submenu.setAttribute("aria-hidden", String(!isOpen));
+
+        if (window.innerWidth < 1024) {
+          submenu.style.setProperty("display", isOpen ? "block" : "none", "important");
+        }
       }
 
       toggleBtn.addEventListener("click", toggleSubmenu, true);
@@ -194,7 +271,7 @@
         }, true);
       }
 
-      item.style.position = "relative";
+      item.style.setProperty("position", "relative", "important");
       item.insertBefore(toggleBtn, link);
     });
   }
