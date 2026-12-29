@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Габриэль Алавез (альтернативный Тренер Ополчения) - 7.62 Hard Life Addon - игровые заметки</title><meta name="generator" content="Publii Open-Source CMS for Static Site"><link rel="canonical" href="https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/baza/gabriel-alavez-alternativnyy-trener-opolcheniya/"><link rel="alternate" type="application/atom+xml" href="https://hla762notes.github.io/feed.xml" title="7.62 Hard Life Addon - игровые заметки - RSS"><link rel="alternate" type="application/json" href="https://hla762notes.github.io/feed.json" title="7.62 Hard Life Addon - игровые заметки - JSON"><meta property="og:title" content="Габриэль Алавез (альтернативный Тренер Ополчения)"><meta property="og:site_name" content="7.62 Hard Life Addon - игровые заметки"><meta property="og:description" content=""><meta property="og:url" content="https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/baza/gabriel-alavez-alternativnyy-trener-opolcheniya/"><meta property="og:type" content="article"><link rel="stylesheet" href="https://hla762notes.github.io/assets/css/style.css?v&#x3D;41ec234d70a5ccfa3f958b86555982e8"><script type="application/ld+json">{"@context":"http://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/baza/gabriel-alavez-alternativnyy-trener-opolcheniya/"},"headline":"Габриэль Алавез (альтернативный Тренер Ополчения)","datePublished":"2026-12-26T23:03+05:00","dateModified":"2026-12-26T23:03+05:00","description":"","author":{"@type":"Person","name":"F","url":"https://hla762notes.github.io/authors/f/"},"publisher":{"@type":"Organization","name":"F"}}</script><noscript><style>img[loading] {
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Габриэль Алавез (альтернативный Тренер Ополчения) - 7.62 Hard Life Addon - игровые заметки</title><meta name="generator" content="Publii Open-Source CMS for Static Site"><link rel="canonical" href="https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/baza/gabriel-alavez-alternativnyy-trener-opolcheniya/"><link rel="alternate" type="application/atom+xml" href="https://hla762notes.github.io/feed.xml" title="7.62 Hard Life Addon - игровые заметки - RSS"><link rel="alternate" type="application/json" href="https://hla762notes.github.io/feed.json" title="7.62 Hard Life Addon - игровые заметки - JSON"><meta property="og:title" content="Габриэль Алавез (альтернативный Тренер Ополчения)"><meta property="og:site_name" content="7.62 Hard Life Addon - игровые заметки"><meta property="og:description" content=""><meta property="og:url" content="https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/baza/gabriel-alavez-alternativnyy-trener-opolcheniya/"><meta property="og:type" content="article"><link rel="stylesheet" href="https://hla762notes.github.io/assets/css/style.css?v&#x3D;4e04b9a0020e200fcb7e7e197ea88697"><script type="application/ld+json">{"@context":"http://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/baza/gabriel-alavez-alternativnyy-trener-opolcheniya/"},"headline":"Габриэль Алавез (альтернативный Тренер Ополчения)","datePublished":"2026-12-26T23:03+05:00","dateModified":"2026-12-26T23:03+05:00","description":"","author":{"@type":"Person","name":"F","url":"https://hla762notes.github.io/authors/f/"},"publisher":{"@type":"Organization","name":"F"}}</script><noscript><style>img[loading] {
                     opacity: 1;
                 }</style></noscript><script>document.addEventListener("DOMContentLoaded", function() {
   // 1. Спойлеры: закрываем при загрузке и добавляем кнопку "Свернуть" снизу
@@ -54,13 +54,15 @@
     if (e.key === "Escape" && overlay.classList.contains("active")) closeLightbox();
   });
 
-  // 3. Боковое меню: раскрытие и сворачивание подменю строго по клику (только для экранов >= 1024px)
+  // 3. Боковое и мобильное меню: переход по ссылке по клику на текст, раскрытие подменю по клику на стрелку
   document.querySelectorAll(".navbar li.has-submenu").forEach(function(item) {
     const link = item.querySelector(":scope > a, :scope > span");
     if (!link) return;
+
     if (item.classList.contains("active") || item.classList.contains("active-parent")) {
       item.classList.add("is-open");
     }
+
     const toggleBtn = document.createElement("button");
     toggleBtn.type = "button";
     toggleBtn.className = "menu-arrow-btn";
@@ -68,17 +70,30 @@
     toggleBtn.textContent = item.classList.contains("is-open") ? "▾" : "▸";
 
     function toggleSubmenu(e) {
-      if (window.innerWidth < 1024) return;
       e.preventDefault();
       e.stopPropagation();
+      e.stopImmediatePropagation();
       const isOpen = item.classList.toggle("is-open");
       toggleBtn.textContent = isOpen ? "▾" : "▸";
     }
 
-    toggleBtn.addEventListener("click", toggleSubmenu);
+    // Клик по стрелке всегда только раскрывает/сворачивает подменю
+    toggleBtn.addEventListener("click", toggleSubmenu, true);
+
     if (link.tagName.toLowerCase() === "span") {
-      link.addEventListener("click", toggleSubmenu);
+      // Если пункт без ссылки (разделитель), клик по нему тоже раскрывает список
+      link.addEventListener("click", toggleSubmenu, true);
+    } else if (link.tagName.toLowerCase() === "a") {
+      // На мобильных устройствах блокируем перехватчики темы (click и touchend), чтобы сработал прямой переход по ссылке
+      ["click", "touchend"].forEach(function(evtName) {
+        link.addEventListener(evtName, function(e) {
+          if (window.innerWidth < 1024) {
+            e.stopImmediatePropagation();
+          }
+        }, true);
+      });
     }
+
     item.style.position = "relative";
     item.insertBefore(toggleBtn, link);
   });
