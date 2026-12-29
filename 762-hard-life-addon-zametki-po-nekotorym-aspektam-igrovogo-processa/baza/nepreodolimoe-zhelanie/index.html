@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Непреодолимое желание - 7.62 Hard Life Addon - игровые заметки</title><meta name="generator" content="Publii Open-Source CMS for Static Site"><link rel="canonical" href="https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/baza/nepreodolimoe-zhelanie/"><link rel="alternate" type="application/atom+xml" href="https://hla762notes.github.io/feed.xml" title="7.62 Hard Life Addon - игровые заметки - RSS"><link rel="alternate" type="application/json" href="https://hla762notes.github.io/feed.json" title="7.62 Hard Life Addon - игровые заметки - JSON"><meta property="og:title" content="Непреодолимое желание"><meta property="og:site_name" content="7.62 Hard Life Addon - игровые заметки"><meta property="og:description" content=""><meta property="og:url" content="https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/baza/nepreodolimoe-zhelanie/"><meta property="og:type" content="article"><link rel="stylesheet" href="https://hla762notes.github.io/assets/css/style.css?v&#x3D;4e04b9a0020e200fcb7e7e197ea88697"><script type="application/ld+json">{"@context":"http://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/baza/nepreodolimoe-zhelanie/"},"headline":"Непреодолимое желание","datePublished":"2026-12-26T23:00+05:00","dateModified":"2026-12-26T23:00+05:00","description":"","author":{"@type":"Person","name":"F","url":"https://hla762notes.github.io/authors/f/"},"publisher":{"@type":"Organization","name":"F"}}</script><noscript><style>img[loading] {
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Непреодолимое желание - 7.62 Hard Life Addon - игровые заметки</title><meta name="generator" content="Publii Open-Source CMS for Static Site"><link rel="canonical" href="https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/baza/nepreodolimoe-zhelanie/"><link rel="alternate" type="application/atom+xml" href="https://hla762notes.github.io/feed.xml" title="7.62 Hard Life Addon - игровые заметки - RSS"><link rel="alternate" type="application/json" href="https://hla762notes.github.io/feed.json" title="7.62 Hard Life Addon - игровые заметки - JSON"><meta property="og:title" content="Непреодолимое желание"><meta property="og:site_name" content="7.62 Hard Life Addon - игровые заметки"><meta property="og:description" content=""><meta property="og:url" content="https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/baza/nepreodolimoe-zhelanie/"><meta property="og:type" content="article"><link rel="stylesheet" href="https://hla762notes.github.io/assets/css/style.css?v&#x3D;80ae1d0770d1c72c2c23a815674d882b"><script type="application/ld+json">{"@context":"http://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/baza/nepreodolimoe-zhelanie/"},"headline":"Непреодолимое желание","datePublished":"2026-12-26T23:00+05:00","dateModified":"2026-12-26T23:00+05:00","description":"","author":{"@type":"Person","name":"F","url":"https://hla762notes.github.io/authors/f/"},"publisher":{"@type":"Organization","name":"F"}}</script><noscript><style>img[loading] {
                     opacity: 1;
                 }</style></noscript><script>document.addEventListener("DOMContentLoaded", function() {
   // 1. Спойлеры: закрываем при загрузке и добавляем кнопку "Свернуть" снизу
@@ -54,49 +54,83 @@
     if (e.key === "Escape" && overlay.classList.contains("active")) closeLightbox();
   });
 
-  // 3. Боковое и мобильное меню: переход по ссылке по клику на текст, раскрытие подменю по клику на стрелку
-  document.querySelectorAll(".navbar li.has-submenu").forEach(function(item) {
-    const link = item.querySelector(":scope > a, :scope > span");
-    if (!link) return;
+  // 3. Десктопное и мобильное меню (защита от клонирования узлов темой через WeakSet)
+  const initializedItems = new WeakSet();
 
-    if (item.classList.contains("active") || item.classList.contains("active-parent")) {
-      item.classList.add("is-open");
-    }
+  function initMenuItems(root) {
+    (root || document).querySelectorAll(".navbar li.has-submenu, .navbar__mobile-overlay li.has-submenu").forEach(function(item) {
+      if (initializedItems.has(item)) return;
+      initializedItems.add(item);
 
-    const toggleBtn = document.createElement("button");
-    toggleBtn.type = "button";
-    toggleBtn.className = "menu-arrow-btn";
-    toggleBtn.setAttribute("aria-label", "Раскрыть или свернуть подраздел");
-    toggleBtn.textContent = item.classList.contains("is-open") ? "▾" : "▸";
+      const link = item.querySelector(":scope > a, :scope > span");
+      if (!link) return;
 
-    function toggleSubmenu(e) {
-      e.preventDefault();
-      e.stopPropagation();
-      e.stopImmediatePropagation();
-      const isOpen = item.classList.toggle("is-open");
-      toggleBtn.textContent = isOpen ? "▾" : "▸";
-    }
+      // Удаляем клонированные кнопки-стрелки, оставшиеся от исходного меню
+      item.querySelectorAll(":scope > .menu-arrow-btn").forEach(function(oldBtn) {
+        oldBtn.remove();
+      });
 
-    // Клик по стрелке всегда только раскрывает/сворачивает подменю
-    toggleBtn.addEventListener("click", toggleSubmenu, true);
+      if (item.classList.contains("active") || item.classList.contains("active-parent")) {
+        item.classList.add("is-open");
+      }
 
-    if (link.tagName.toLowerCase() === "span") {
-      // Если пункт без ссылки (разделитель), клик по нему тоже раскрывает список
-      link.addEventListener("click", toggleSubmenu, true);
-    } else if (link.tagName.toLowerCase() === "a") {
-      // На мобильных устройствах блокируем перехватчики темы (click и touchend), чтобы сработал прямой переход по ссылке
-      ["click", "touchend"].forEach(function(evtName) {
-        link.addEventListener(evtName, function(e) {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.type = "button";
+      toggleBtn.className = "menu-arrow-btn";
+      toggleBtn.setAttribute("aria-label", "Раскрыть или свернуть подраздел");
+      toggleBtn.textContent = item.classList.contains("is-open") ? "▾" : "▸";
+
+      function toggleSubmenu(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        const isOpen = item.classList.toggle("is-open");
+        toggleBtn.textContent = isOpen ? "▾" : "▸";
+
+        const submenu = item.querySelector(":scope > ul");
+        if (submenu) {
+          submenu.hidden = !isOpen;
+          submenu.setAttribute("aria-hidden", String(!isOpen));
+        }
+      }
+
+      toggleBtn.addEventListener("click", toggleSubmenu, true);
+
+      if (link.tagName.toLowerCase() === "span") {
+        link.addEventListener("click", toggleSubmenu, true);
+      } else if (link.tagName.toLowerCase() === "a") {
+        link.addEventListener("click", function(e) {
           if (window.innerWidth < 1024) {
-            e.stopImmediatePropagation();
+            const href = link.getAttribute("href");
+            if (!href || href === "#" || href.startsWith("javascript:")) {
+              toggleSubmenu(e);
+            } else {
+              e.stopImmediatePropagation();
+            }
           }
         }, true);
-      });
-    }
+      }
 
-    item.style.position = "relative";
-    item.insertBefore(toggleBtn, link);
+      item.style.position = "relative";
+      item.insertBefore(toggleBtn, link);
+    });
+  }
+
+  initMenuItems(document);
+
+  // Отслеживаем появление мобильной шторки меню при динамическом создании темой
+  const menuObserver = new MutationObserver(function(mutations) {
+    mutations.forEach(function(m) {
+      m.addedNodes.forEach(function(node) {
+        if (node.nodeType === 1) {
+          if (node.matches && (node.matches(".navbar__mobile-overlay, .has-submenu") || node.querySelector(".navbar__mobile-overlay, .has-submenu"))) {
+            initMenuItems(node.parentElement || document);
+          }
+        }
+      });
+    });
   });
+  menuObserver.observe(document.body, { childList: true, subtree: true });
 
   // 4. Перетаскиваемая граница ширины бокового меню
   const navbar = document.querySelector(".navbar");
