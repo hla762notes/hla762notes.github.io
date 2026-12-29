@@ -1,6 +1,88 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Сошки - 7.62 Hard Life Addon - игровые заметки</title><meta name="description" content="Практически любые Сошки, установленные на оружии штатно (или смонтированные дополнительно), можно складывать в походное положение, используя контекстное меню (правая мышь на оружии). Если мерк использует оружие с установленными на нëм сошками - то в тот момент, когда работает бонус от сошек (увеличенная точность оружия и&amp;hellip;"><meta name="generator" content="Publii Open-Source CMS for Static Site"><link rel="canonical" href="https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/obshchie-igrovye-situacii/nekotorye-osobennosti-obrashcheniya-s-oruzhiem/soshki/"><link rel="alternate" type="application/atom+xml" href="https://hla762notes.github.io/feed.xml" title="7.62 Hard Life Addon - игровые заметки - RSS"><link rel="alternate" type="application/json" href="https://hla762notes.github.io/feed.json" title="7.62 Hard Life Addon - игровые заметки - JSON"><meta property="og:title" content="Сошки"><meta property="og:site_name" content="7.62 Hard Life Addon - игровые заметки"><meta property="og:description" content="Практически любые Сошки, установленные на оружии штатно (или смонтированные дополнительно), можно складывать в походное положение, используя контекстное меню (правая мышь на оружии). Если мерк использует оружие с установленными на нëм сошками - то в тот момент, когда работает бонус от сошек (увеличенная точность оружия и&amp;hellip;"><meta property="og:url" content="https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/obshchie-igrovye-situacii/nekotorye-osobennosti-obrashcheniya-s-oruzhiem/soshki/"><meta property="og:type" content="article"><link rel="stylesheet" href="https://hla762notes.github.io/assets/css/style.css?v&#x3D;b434bca9278f17e15a1ace3955ac638b"><script type="application/ld+json">{"@context":"http://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://hla762notes.github.io/762-hard-life-addon-zametki-po-nekotorym-aspektam-igrovogo-processa/obshchie-igrovye-situacii/nekotorye-osobennosti-obrashcheniya-s-oruzhiem/soshki/"},"headline":"Сошки","datePublished":"2026-12-26T23:14+05:00","dateModified":"2026-12-27T20:03+05:00","description":"Практически любые Сошки, установленные на оружии штатно (или смонтированные дополнительно), можно складывать в походное положение, используя контекстное меню (правая мышь на оружии). Если мерк использует оружие с установленными на нëм сошками - то в тот момент, когда работает бонус от сошек (увеличенная точность оружия и&hellip;","author":{"@type":"Person","name":"F","url":"https://hla762notes.github.io/authors/f/"},"publisher":{"@type":"Organization","name":"F"}}</script><noscript><style>img[loading] {
                     opacity: 1;
                 }</style></noscript><script>document.addEventListener("DOMContentLoaded", function() {
+  // 0. Принудительные стили для Simple v3.4.0.0 на Android (вставляются в конец body, чтобы перебить любые стили темы)
+  const mobileFixStyle = document.createElement("style");
+  mobileFixStyle.textContent = `
+    @media (max-width: 1023px) {
+      .navbar__toggle,
+      .js-navbar__toggle,
+      .mobile-menu-toggle {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+        min-height: 38px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background-color: #20252d !important;
+        border: 1px solid #88a3e8 !important;
+        border-radius: 6px !important;
+        color: #ffffff !important;
+        font-size: 22px !important;
+        line-height: 36px !important;
+        text-align: center !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        box-shadow: none !important;
+        background-image: none !important;
+        z-index: 120 !important;
+      }
+      .navbar__toggle *,
+      .js-navbar__toggle *,
+      .mobile-menu-toggle * {
+        display: none !important;
+      }
+      .navbar__toggle::before,
+      .js-navbar__toggle::before,
+      .mobile-menu-toggle::before {
+        content: "☰" !important;
+        display: block !important;
+        color: #ffffff !important;
+        font-size: 22px !important;
+        line-height: 1 !important;
+      }
+      .navbar__toggle::after,
+      .js-navbar__toggle::after,
+      .mobile-menu-toggle::after {
+        content: none !important;
+        display: none !important;
+      }
+      /* Гарантированный показ и прокрутка мобильного меню при открытии в Simple 3.4 */
+      .navbar__mobile-overlay.is-visible,
+      .navbar__mobile-overlay.is-open,
+      .navbar__menu.is-visible,
+      .navbar__menu.is-open,
+      .navbar__toggle[aria-expanded="true"] ~ .navbar__menu,
+      .js-navbar__toggle[aria-expanded="true"] ~ .navbar__menu {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        transform: none !important;
+        max-height: 85vh !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+      /* Раскрытие вложенных подразделов по кнопке со стрелкой */
+      header li.is-open > ul,
+      nav li.is-open > ul,
+      .navbar li.is-open > ul,
+      .navbar__mobile-overlay li.is-open > ul {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        height: auto !important;
+        max-height: none !important;
+        position: static !important;
+        transform: none !important;
+        overflow: visible !important;
+      }
+    }
+  `;
+  document.body.appendChild(mobileFixStyle);
+
   // 1. Спойлеры: закрываем при загрузке и добавляем кнопку "Свернуть" снизу
   document.querySelectorAll("details").forEach(function(el) {
     el.removeAttribute("open");
@@ -54,11 +136,11 @@
     if (e.key === "Escape" && overlay.classList.contains("active")) closeLightbox();
   });
 
-  // 3. Меню для темы Publii Simple (десктоп .navbar + мобильный оверлей .navbar__mobile-overlay)
+  // 3. Меню для темы Publii Simple v3.4.0.0
   const initializedItems = new WeakSet();
 
-  function initMenuItems(root) {
-    (root || document).querySelectorAll(".navbar li, .navbar__mobile-overlay li").forEach(function(item) {
+  function initMenuItems() {
+    document.querySelectorAll("header li, nav li, .navbar li, .navbar__mobile-overlay li").forEach(function(item) {
       const submenu = item.querySelector(":scope > ul");
       if (!submenu) return;
       if (initializedItems.has(item)) return;
@@ -117,21 +199,15 @@
     });
   }
 
-  initMenuItems(document);
+  initMenuItems();
 
-  // Отслеживаем как создание .navbar__mobile-overlay, так и клонирование <ul> внутрь него
   const menuObserver = new MutationObserver(function(mutations) {
-    mutations.forEach(function(m) {
-      m.addedNodes.forEach(function(node) {
-        if (node.nodeType === 1) {
-          const isOverlay = node.closest && node.closest(".navbar__mobile-overlay");
-          const hasOverlay = node.querySelector && node.querySelector(".navbar__mobile-overlay");
-          if (isOverlay || hasOverlay) {
-            initMenuItems(document);
-          }
-        }
-      });
-    });
+    for (let i = 0; i < mutations.length; i++) {
+      if (mutations[i].addedNodes.length > 0) {
+        initMenuItems();
+        break;
+      }
+    }
   });
   menuObserver.observe(document.body, { childList: true, subtree: true });
 
